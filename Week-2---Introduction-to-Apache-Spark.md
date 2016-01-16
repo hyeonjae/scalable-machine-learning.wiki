@@ -132,3 +132,30 @@ Mapper와 Reducer가 반복적으로 사용되면 Disk I/O는 더더욱 많아�
 ![](https://cloud.githubusercontent.com/assets/3411007/12371061/5ef71dba-bc6a-11e5-88d4-499609fedcec.png)
 
 Disk I/O는 매우 느리다.
+
+## The Spark Computing Framework
+메모리 가격은 점점 저렴해지고 있다. 이젠 1MB에 1센트밖에 안한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371117/e880f4a6-bc6b-11e5-96cc-661e626e2bef.png)
+
+Spark는 `in-memory`를 최대한 이용하는 분산 스트리밍 프레임워크이다.
+
+기존에는 매 단계마다 Disk에 쓰기 작업, 읽기 작업이 이루워진다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371118/f450d62a-bc6b-11e5-9998-fb436b754c6f.png)
+그리고 여러 쿼리를 작업해야하는 경우 쿼리마다 Disk 읽기가 필요했다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371121/fe63a822-bc6b-11e5-9771-44b9deb11408.png)
+
+Spark는 각 단계에 쓰기, 읽기 작업을 메모리에서 처리한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371122/04ea3602-bc6c-11e5-9ddd-3a50582b36a7.png)
+그리고 여러 쿼리를 수행하는 경우, 데이터를 중간에 메모리에 올려놓고 처리하도록 한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371124/11757e04-bc6c-11e5-81fe-fc759b5b5989.png)
+
+디스크 보다 메모리 작업이 10~100배 빠르다.
+
+
+## Spark and Map Reduce Differences
+
+다음은 Hadoop의 MapReduce와 Spark를 비교한 자료이다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371156/443da48c-bc6d-11e5-9fe3-7449855886f2.png)
+
+아래 그래프를 보면, 메모리 기반의 Spark가 훨씬 빠르다는 것을 알 수 있다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371159/4dad402c-bc6d-11e5-8506-70fc53944db0.png)
