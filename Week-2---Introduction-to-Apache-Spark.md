@@ -17,7 +17,6 @@ All run on a single machine
 
 하지만, CPU 속도와 스토리지 병목은 여전하다.
 
-
 빅 데이터의 예
 
  > Facebook's daily logs: 60TB  
@@ -179,4 +178,104 @@ RDD로 작업하려면 다음과 같은 단계를 거친다.
 마지막으로 collect, count 같은 action을 수행한다.
 
 ![](https://cloud.githubusercontent.com/assets/3411007/12371274/c5707c0c-bc70-11e5-8e74-256544850cbb.png)
+
+RDD 만들기 - 메모리에서 읽기
+메모리로부터 4개의 파티션으로 나눈 한개의 RDD 생성하기
+```python
+>>> data = [1, 2, 3, 4, 5]
+>>> rDD = sc.parallelize(data, 4)
+```
+
+RDD 만들기 - 파일에서 읽기 
+glob wildcard 사용 가능
+```python
+>>> distFile = sc.textFile("data/201404*", 4)
+```
+
+## Spark Transformations
+--------------------------------
+| Transformation | Description |
+--------------------------------
+| map(func) | RDD에서 각 원소를 func를 실행시켜 리턴 |
+| filter(func) | RDD에서 각 원소 중 func가 true를 리턴하는 것만 취함 |
+| distinct([numTasks]) | RDD에서 중복 원소 제거 |
+| flatMap(func) | map과 비슷하지만, 리턴값으로 여러 원소를 리턴 가능 |
+--------------------------------
+
+## Transformations
+```python
+>>> rdd = sc.parallelize([1, 2, 3, 4])
+>>> rdd.map(lambda x: x * 2)
+RDD: [1, 2, 3, 4] -> [2, 4, 6, 8]
+
+>>> rdd.filter(lambda x: x % 2 == 0)
+RDD: [1, 2, 3, 4] -> [2, 4]
+
+>>> rdd2 = sc.parallelize([1, 4, 2, 2, 3])
+>>> rdd.distinct()
+RDD: [1, 4, 2, 2, 3] -> [1, 4, 2, 3]
+
+>>> rdd = sc.parallelize([1, 2, 3])
+>>> rdd.map(lambda x: [x, x+5])
+RDD: [1, 2, 3] -> [[1, 6], [2, 7], [3, 8]]
+
+>>> rdd.flatMap(lambda x: [x, x+5])
+RDD: [1, 2, 3] -> [1, 6, 2, 7, 3, 8]
+```
+
+```python
+limes = sc.textFile("...", 4)
+comments = lines.filter(isCommnet)
+```
+
+## Spark Actions
+-------------------------
+| Actions | Description |
+-------------------------
+| reduce(func) | RDD에서 두개의 엘리먼트를 func연산하여 하나의 엘리먼트를 리턴 |
+| take(n) | RDD에서 n개를 리턴 |
+| collect() | RDD를 array로 변환하여 리턴 |
+| takeOrdered(n, key=func) | 오름차순으로 정렬하거나 key를 이용하여 정렬 |
+--------------------------
+
+```python
+>>> rdd = sc.parallelize([1, 2, 3])
+>>> rdd.reduce(lambda a, b: a * b)
+Value: 6
+
+>>> rdd.take(2)
+Value: [1, 2] # as list
+
+>>> rdd.collect()
+Value: [1, 2, 3] # as list
+
+>>> rdd = sc.parallelize([5, 3, 1, 2])
+>>> rdd.taskOrdered(3, lambda s: -1 * s)
+Value: [5, 3, 2] # as list
+```
+
+
+## Spark Programming Model
+```python
+lines = sc.textFile("...", 4)
+print lines.count()
+```
+데이터를 읽고 
+각 파티션에서 합을 구하고
+Driver에서 결과를 취합한다.
+
+![](https://cloud.githubusercontent.com/assets/3411007/12371523/b7c0c284-bc79-11e5-9063-ebf355f44e10.png)
+
+
+
+```python
+lines = sc.textFile("...", 4)
+comments = lines.filter(isComment)
+print lines.count(), comments.count()
+```
+데이터를 '다시' 읽고
+각 파티션에서 합을 구하고
+Driver에서 결과를 취합한다.
+
+![](https://cloud.githubusercontent.com/assets/3411007/12371533/0ba437c8-bc7a-11e5-8e08-b621e049f8ac.png)
 
