@@ -125,7 +125,7 @@ failure는 생각보다 빈번하다. slow 노드는 더 문제다.
 
 
 ## Map Reduce and Disk I/O
-Map과 Reduce 각각의 동작은 Disk I/O가 발생한다.
+Map과 Reduce 각각의 동작은 Disk I/O가 발생한다. Mpaaer는 디스크에 쓰고, Reducer는 디스크에서 읽는다.
 ![](https://cloud.githubusercontent.com/assets/3411007/12371059/4ddfbdca-bc6a-11e5-8ec3-55b7c9818634.png)
 
 Mapper와 Reducer가 반복적으로 사용되면 Disk I/O는 더더욱 많아진다.
