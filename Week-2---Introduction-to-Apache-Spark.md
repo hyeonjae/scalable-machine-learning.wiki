@@ -260,12 +260,9 @@ Value: [5, 3, 2] # as list
 lines = sc.textFile("...", 4)
 print lines.count()
 ```
-데이터를 읽고 
-각 파티션에서 합을 구하고
-Driver에서 결과를 취합한다.
+데이터를 읽고, 각 파티션에서 합을 구하고, Driver에서 결과를 취합한다.
 
 ![](https://cloud.githubusercontent.com/assets/3411007/12371523/b7c0c284-bc79-11e5-9063-ebf355f44e10.png)
-
 
 
 ```python
@@ -273,9 +270,23 @@ lines = sc.textFile("...", 4)
 comments = lines.filter(isComment)
 print lines.count(), comments.count()
 ```
-데이터를 '다시' 읽고
-각 파티션에서 합을 구하고
-Driver에서 결과를 취합한다.
+데이터를 '다시' 읽고, 각 파티션에서 합을 구하고, Driver에서 결과를 취합한다.
 
 ![](https://cloud.githubusercontent.com/assets/3411007/12371533/0ba437c8-bc7a-11e5-8e08-b621e049f8ac.png)
+
+
+## Caching RDDs
+```python
+lines = sc.textFile("...", 4)
+lins.cache() # dave, don't recompute!
+comments = lines.filter(isComment)
+print lines.count(), comments.count()
+```
+이전의 예제에선 데이터를 두번 읽었다. 하지만 `cache()`를 이용하면 매번 디스크에서 읽지 않고, 메모리에서 읽는다. 따라서 훨씬 빠르다.
+
+![](https://cloud.githubusercontent.com/assets/3411007/12371547/95e8f414-bc7a-11e5-917a-0ce6c691445d.png)
+
+## Spark Program Lifecycle
+외부 데이터를 읽어 RDD를 만든다. `transform`은 RDD를 변환하는데, Lazy하게 작동한다. `transform`을 지정하는 것만으로는 작업을 수행하진 않는다. `cache()`를 사용하면 한번 디스크에서 읽은 RDD를 재사용할 수 있게 한다. `action`으로 실제 작업을 병렬로 수행하고, 결과를 도출한다.
+
 
