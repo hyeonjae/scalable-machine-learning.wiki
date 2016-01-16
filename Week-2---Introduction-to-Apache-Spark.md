@@ -159,3 +159,24 @@ Spark는 각 단계에 쓰기, 읽기 작업을 메모리에서 처리한다.
 
 아래 그래프를 보면, 메모리 기반의 Spark가 훨씬 빠르다는 것을 알 수 있다.
 ![](https://cloud.githubusercontent.com/assets/3411007/12371159/4dad402c-bc6d-11e5-8506-70fc53944db0.png)
+
+# Lecture 2b: Spark Essentials
+
+## Python Spark (pySpark)
+여기서는 python을 이용하여 Spark를 다룬다. Spark는 크게 Driver프로그램과 Worker프로그램으로 이루어져 있다. 
+![](https://cloud.githubusercontent.com/assets/3411007/12371182/70b197fc-bc6e-11e5-8fb7-0e7f87e620df.png)
+
+
+## Resilient Distributed Datasets (RDDs)
+RDD는 immutable이다. 변경(change)할 수 없다. transformation 하거나, action을 수행할 순 있다.
+Spark에선 두 가지 연산이 있다. transformationr과 actino이다.
+RDD는 메모리나 디스크에 저장한다.
+
+RDD로 작업하려면 다음과 같은 단계를 거친다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371272/ba0cc80c-bc70-11e5-9940-850b7a12bbb3.png)
+데이터에서 RDD를 만든다.
+그리고 map, filter과 같은 transformation을 적용한다.
+마지막으로 collect, count 같은 action을 수행한다.
+
+![](https://cloud.githubusercontent.com/assets/3411007/12371274/c5707c0c-bc70-11e5-8e74-256544850cbb.png)
+
