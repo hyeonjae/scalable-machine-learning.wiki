@@ -79,7 +79,7 @@ All run on a single machine
 그리고 각 부분을 개별적으로 처리한다. 이 경우 각각의 머신은 조각으로 나누어진 문서에서 싱글 머신에서 했던 작업을 그대로 하면 된다.
 
 문서를 4부분으로 나누고, 4대의 머신이 단어를 센다. 그리고 5번째 머신이 모든 결과를 취합한다.
-![](https://cloud.githubusercontent.com/assets/3411007/12370582/63bf24ac-bc59-11e5-894e-c9f1d7ef1894.png)
+![](https://cloud.githubusercontent.com/assets/3411007/12370608/99dc7b6a-bc5a-11e5-91c2-c70eb87ebdcf.png)
 
 문제는 취합하는 5번째 머신에 있다.
 ![](https://cloud.githubusercontent.com/assets/3411007/12370610/a0d36ef6-bc5a-11e5-88cc-383fda293031.png)
@@ -132,4 +132,3 @@ Mapper와 Reducer가 반복적으로 사용되면 Disk I/O는 더더욱 많아�
 ![](https://cloud.githubusercontent.com/assets/3411007/12371061/5ef71dba-bc6a-11e5-88d4-499609fedcec.png)
 
 Disk I/O는 매우 느리다.
-
