@@ -74,4 +74,32 @@ All run on a single machine
 만약에 단어를 세려는 문서가 매우 크다면 어떻게 될까?
 
 
+가장 먼저 생각할 수 있는 방법은 큰 문서를 여러 조각으로 나누어서 처리하는 것이다.
+그리고 각 부분을 개별적으로 처리한다. 이 경우 각각의 머신은 조각으로 나누어진 문서에서 싱글 머신에서 했던 작업을 그대로 하면 된다.
+
+문서를 4부분으로 나누고, 4대의 머신이 단어를 센다. 그리고 5번째 머신이 모든 결과를 취합한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12370582/63bf24ac-bc59-11e5-894e-c9f1d7ef1894.png)
+
+문제는 취합하는 5번째 머신에 있다.
+![](https://cloud.githubusercontent.com/assets/3411007/12370610/a0d36ef6-bc5a-11e5-88cc-383fda293031.png)
+
+문서가 매우 매우 크다면, 5번째 머신의 부담은 점점 커진다.
+
+따라서 위와 같은 접근 방식은 좋지 않다.
+
+다음과 같이 5번째 머신의 부담을 계층적으로 나누는 방법도 있다.
+
+![](https://cloud.githubusercontent.com/assets/3411007/12370622/ed4c78e0-bc5a-11e5-9263-1790190559a5.png)
+
+하지만 역시 마지막으로 최종 집계하는 머신은 여전히 부담이다. 
+
+그래서 Divide and Conquer 방식을 이용한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12370678/45ab6bde-bc5d-11e5-8d9b-3ce205d4cf82.png)
+결과를 한 머신에 저장하지 않고, 단어별로 나눠서 저장한다.
+이때, 나눠 저장할 머신은 새 머신일 필요없이 같은 머신에 저장해도 된다.
+
+나눠진 문서를 세를 작업을 `Map`이라고 하고, 취합 하는 작업을 `Reduce`라고 한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12370679/4befc3e6-bc5d-11e5-90fa-9612bf56aa10.png)
+
+이것이 구글은 2004년에 논문으로 발표한 MapReduce다.
 
