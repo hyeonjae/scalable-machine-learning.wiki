@@ -1,0 +1,76 @@
+# Lecture 2a: Big Data, Hardware Trends, and Apache Spark 
+## The Big Data Problem
+
+Big Data Problem
+ - Hardware for Big Data
+ - How we distribute work
+ - How we handle failures and slow machines
+ - How we can use MapReduce to handle complex jobs
+
+Unix shell commands 나 Pandas, R과 같은 기존의 분석 툴은 싱글 머신에서만 작동한다.
+All run on a single machine
+
+데이터가 쌓이는 속도는 컴퓨팅 속도보다 빠르다.
+데이터는 점점 다양한 곳에서 발생한다. (Web, mobile, scientific ...)
+
+스토리지는 점점 저렴해진다. 18개월마다 2배씩 용량이 늘어난다.
+
+하지만, CPU 속도와 스토리지 병목은 여전하다.
+
+빅 데이터의 예
+
+ > Facebook's daily logs: 60TB
+ > 1,000 genomes project: 200TB
+ > Google web index: 10+ PB
+ > Cost of 1 TB of disk: ~$35
+ > Time to read 1 TB from disk: 3 hours
+
+이제는 싱글 머신에서만 처리하지 않아야 하고, 또 모든 데이터를 싱글 머신에 모두 저장하지 않아야 한다.
+빅 데이터 문제의 유일한 해결책은 커다란 클러스터를 구성해서 데이터를 분산하여 저장하는 것이다.
+
+
+다음은 수천대의 서버를 묶어 클러스터로 관리하는 구글의 데이터 센터이다.
+[](http://www.google.com/about/datacenters/images/2012-transparency.jpg)
+
+어떻게 프로그램하여 관리할까?
+
+## Hardware for Big Data
+
+빅 데이터를 위한 하드웨어는 CPU와 Hard disk를 어떻게 구성하는지가 중요하다.
+
+1990년대에는 한 대의 머신(One big box)에 모든 데이터를 넣어서 관리하였다.
+문제는 비싸다는 것이다.
+ - 볼륨이 작고 (Low volume)
+ - 전용 하드웨어가 필요하다. (All premium hardware)
+그리고 여전히 'big' 하지 않다. 
+
+요즘엔 평범한 하드웨어(Cosumer-grade hardware, not "gold plated")로 구성한다. 
+데스크탑 정도의 서버 여러 대를 사용한다. 여러 대의 보통 컴퓨터를 추가하는 것이 훨씬 저렴하다.
+
+문제는 이들을 관리하는 소프트웨어가 복잡해진다는 것이다.
+
+
+이런 저렴한 하드웨어를 사용하면 몇가지 문제가 있다.
+[](https://cloud.githubusercontent.com/assets/3411007/12370549/4eb5774c-bc58-11e5-93f2-cf02f167ec05.png)
+매년 1~5%의 하드디스크와 0.2%의 메모리가 망가진다.
+네트워크는 메모리보다 훨씬 느리다. 그리고 네트워크는 하드디스크에서 읽는 것보다도 느리다.
+여러 대의 머신을 사용하면 퍼포먼스가 일정하지 않다.
+빠르다가도 갑자기 느려질 수 있다.
+
+
+## Distributing Work
+
+단어를 세는 문제를 생각해보자.
+[](https://cloud.githubusercontent.com/assets/3411007/12370573/19a746a6-bc59-11e5-9ac6-7c4809eeeaed.png)
+
+
+먼저 Hash Table를 사용하는 방법이 있다.
+각 단어를 모두 Hash Table에 넣는다.
+
+[](https://cloud.githubusercontent.com/assets/3411007/12370582/63bf24ac-bc59-11e5-894e-c9f1d7ef1894.png)
+
+
+만약에 단어를 세려는 문서가 매우 크다면 어떻게 될까?
+
+
+
