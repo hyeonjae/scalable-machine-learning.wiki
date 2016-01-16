@@ -193,14 +193,14 @@ glob wildcard 사용 가능
 ```
 
 ## Spark Transformations
---------------------------------
+
 | Transformation | Description |
---------------------------------
+-----------------|--------------
 | map(func) | RDD에서 각 원소를 func를 실행시켜 리턴 |
 | filter(func) | RDD에서 각 원소 중 func가 true를 리턴하는 것만 취함 |
 | distinct([numTasks]) | RDD에서 중복 원소 제거 |
 | flatMap(func) | map과 비슷하지만, 리턴값으로 여러 원소를 리턴 가능 |
---------------------------------
+
 
 ## Transformations
 ```python
@@ -229,14 +229,14 @@ comments = lines.filter(isCommnet)
 ```
 
 ## Spark Actions
--------------------------
+
 | Actions | Description |
--------------------------
+----------|--------------
 | reduce(func) | RDD에서 두개의 엘리먼트를 func연산하여 하나의 엘리먼트를 리턴 |
 | take(n) | RDD에서 n개를 리턴 |
 | collect() | RDD를 array로 변환하여 리턴 |
 | takeOrdered(n, key=func) | 오름차순으로 정렬하거나 key를 이용하여 정렬 |
---------------------------
+
 
 ```python
 >>> rdd = sc.parallelize([1, 2, 3])
