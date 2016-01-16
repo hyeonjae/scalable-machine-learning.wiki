@@ -17,6 +17,7 @@ All run on a single machine
 
 하지만, CPU 속도와 스토리지 병목은 여전하다.
 
+
 빅 데이터의 예
 
  > Facebook's daily logs: 60TB  
@@ -121,3 +122,14 @@ failure는 생각보다 빈번하다. slow 노드는 더 문제다.
 
 만약 장애가 아닌 느려진 경우, 원래 작업을 중단하고 새로 시작시킨다.
 ![](https://cloud.githubusercontent.com/assets/3411007/12371025/2c2befa6-bc69-11e5-9b70-f04398cd700d.png)
+
+
+## Map Reduce and Disk I/O
+Map과 Reduce 각각의 동작은 Disk I/O가 발생한다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371059/4ddfbdca-bc6a-11e5-8ec3-55b7c9818634.png)
+
+Mapper와 Reducer가 반복적으로 사용되면 Disk I/O는 더더욱 많아진다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371061/5ef71dba-bc6a-11e5-88d4-499609fedcec.png)
+
+Disk I/O는 매우 느리다.
+
