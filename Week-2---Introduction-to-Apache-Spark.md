@@ -290,3 +290,87 @@ print lines.count(), comments.count()
 외부 데이터를 읽어 RDD를 만든다. `transform`은 RDD를 변환하는데, Lazy하게 작동한다. `transform`을 지정하는 것만으로는 작업을 수행하진 않는다. `cache()`를 사용하면 한번 디스크에서 읽은 RDD를 재사용할 수 있게 한다. `action`으로 실제 작업을 병렬로 수행하고, 결과를 도출한다.
 
 
+## Spark Key-Value RDDs
+Spark에도 Key-Value를 지원한다.
+```python
+>>> rdd = sc.parallelize([1, 2), (3, 4)])
+RDD: [(1, 2), (3, 4)]
+```
+
+Key-Value Transformation | Description
+-------------------------|-------------
+reduceByKey(func) | key끼리 reduce연산 |
+sortByKey() | key로 정렬한 (K,V) pairs를 리턴 |
+groupByKey() | (K, Iterable<V>) pairs를 리턴 |
+
+```python
+>>> rdd = sc.parallelize([(1, 2), (3, 4), (3, 6)])
+>>> rdd.reduceByKey(lambda a, b: a + b)
+RDD: [(1, 2), (3, 4), (3, 6)] -> [(1, 2), (3, 10)]
+
+>>> rdd2 = sc.parallelize([(1, 'a'), (2, 'c'), (1, 'b')])
+>>> rdd2.sortByKey()
+RDD: [(1, 'a'), (2, 'c'), (1, 'b')] -> [(1, 'a'), (1, 'b'), (2, 'c')]
+
+>>> rdd3 = sc.parallelize([(1, 'a'), (2, 'c'), (1, 'b')])
+>>> rdd3.sortByKey()
+RDD: [(1, 'a'), (2, 'c'), (1, 'b')] -> [(1, 'a', 'b), (2, 'c')]
+```
+
+ > groupByKey()는 많은 데이터 이동과 연산이 필요한 작업이다.
+
+
+
+## pySpark Closures
+Spark는 자동으로 closures를 만들어 worker에 전달한다. 즉 각 함수는 worker 상에서 수행된다. 그리고 전역 변수를 모든 worker들이 사용할 수 있다. 하지만 전역 변수를 worker에서 변경해도, Driver로 전달되진 않는다. 그리고 worker들간의 어떤 communication도 없다.
+
+여기서 문제점이 있다.
+만약 전역 변수가 매우 크다면 worker에 매번 전연 변수를 전달해야한다.
+그리고 반복적으로 같은 전역 변수를 사용하면, 그때마다 매번 전달해야한다.
+
+pySpark에선 두 가지 타입의 공유 변수를 제공한다.  
+Broadcast Variables와 Accumulators이다.
+
+Broadcast Variables는 효율적으로 큰 read-only 데이터를 모든 worker에게 전달 할 수 있다.
+Accumulators는 worker로 부터 집계한 결과를 driver로 전달한다. driver만 accumulator에 접근할 수 있고, worker는 write-only이다.
+
+driver에선 broadcast에 변수를 지정하기만 하면 되고
+```python
+# At the driver:
+>>> broadcastVar = sc.broadcast([1, 2, 3])
+```
+
+worker에선 `broadcastVar.value`로 read-only 값을 읽을 수 있다.
+```python
+# At the worker
+>>> broadcastVar.value
+[1, 2, 3]
+```
+
+
+broadcast를 사용하지 않은 예이다. signPrefixes는 전역 변수로, lookup tables의 역할을 한다.
+map을 통한 transform에서 매번 signPrefixes 전역 변수가 전달된다.
+```python
+signPrefixes = loadCallSignTable()
+
+def processSignCount(sign_count, signPrefixes):
+  country = lookupCountry(sign_count[0], signPrefixes)
+  count = sign_count[1]
+  return (country, count)
+
+countryContackCounts = contactCounts.map(processSignCount).reduceByKey(lambda x, y: x + y)
+```
+
+
+이것을 broadcast를 사용하면 훨씬 효율적이다.
+worker clousure인 processSignCount에서 전달받은 broadcast 객체 signPrefixes를 통해 전역 변수에 접근할 수 있다.
+```python
+signPrefixes = sc.broadcast(loadCallSignTable())
+
+def processSignCount(sign_count, signPrefixes):
+  country = lookupCountry(sign_count[0], signPrefixes.value)
+  count = sign_count[1]
+  return (country, count)
+
+countryContackCounts = contactCounts.map(processSignCount).reduceByKey(lambda x, y: x + y)
+```
