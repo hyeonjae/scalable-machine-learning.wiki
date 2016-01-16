@@ -1,11 +1,11 @@
 # Lecture 2a: Big Data, Hardware Trends, and Apache Spark 
 ## The Big Data Problem
 
-Big Data Problem
- - Hardware for Big Data
- - How we distribute work
- - How we handle failures and slow machines
- - How we can use MapReduce to handle complex jobs
+빅 데이터 문제란 다음과 같다.
+ - 빅 데이터를 위한 하드웨어를 어떻게 구성할 것인가
+ - 작업을 어떻게 나눌 것인가
+ = failure와 slow machine을 어떻게 다룰 것인가
+ - 복잡한 작업을 어떻게 MapReduce로 처리할 것인가
 
 Unix shell commands 나 Pandas, R과 같은 기존의 분석 툴은 싱글 머신에서만 작동한다.
 All run on a single machine
@@ -19,18 +19,19 @@ All run on a single machine
 
 빅 데이터의 예
 
- > Facebook's daily logs: 60TB
- > 1,000 genomes project: 200TB
- > Google web index: 10+ PB
- > Cost of 1 TB of disk: ~$35
- > Time to read 1 TB from disk: 3 hours
+ > Facebook's daily logs: 60TB  
+ > 1,000 genomes project: 200TB  
+ > Google web index: 10+ PB  
+ > Cost of 1 TB of disk: ~$35  
+ > Time to read 1 TB from disk: 3 hours  
+
 
 이제는 싱글 머신에서만 처리하지 않아야 하고, 또 모든 데이터를 싱글 머신에 모두 저장하지 않아야 한다.
 빅 데이터 문제의 유일한 해결책은 커다란 클러스터를 구성해서 데이터를 분산하여 저장하는 것이다.
 
 
 다음은 수천대의 서버를 묶어 클러스터로 관리하는 구글의 데이터 센터이다.
-[](http://www.google.com/about/datacenters/images/2012-transparency.jpg)
+![](http://www.google.com/about/datacenters/images/2012-transparency.jpg)
 
 어떻게 프로그램하여 관리할까?
 
