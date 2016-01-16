@@ -114,3 +114,10 @@ All run on a single machine
 데이터를 나누면 반드시 네트워크 통신이 필요하다. 데이터를 한 머신에서 다른 머신으로 전송하는것은 매우 비싼 작업이다.
 failure는 생각보다 빈번하다. slow 노드는 더 문제다.
 
+## Failures and Slow Tasks
+
+한 머신이 장애가 발생한 경우, 다시 실행시키면 된다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371027/3988aa72-bc69-11e5-9044-73e3a02ae28b.png)
+
+만약 장애가 아닌 느려진 경우, 원래 작업을 중단하고 새로 시작시킨다.
+![](https://cloud.githubusercontent.com/assets/3411007/12371025/2c2befa6-bc69-11e5-9b70-f04398cd700d.png)
