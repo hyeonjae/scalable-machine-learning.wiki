@@ -51,7 +51,7 @@ All run on a single machine
 
 
 이런 저렴한 하드웨어를 사용하면 몇가지 문제가 있다.
-[](https://cloud.githubusercontent.com/assets/3411007/12370549/4eb5774c-bc58-11e5-93f2-cf02f167ec05.png)
+![](https://cloud.githubusercontent.com/assets/3411007/12370549/4eb5774c-bc58-11e5-93f2-cf02f167ec05.png)
 매년 1~5%의 하드디스크와 0.2%의 메모리가 망가진다.
 네트워크는 메모리보다 훨씬 느리다. 그리고 네트워크는 하드디스크에서 읽는 것보다도 느리다.
 여러 대의 머신을 사용하면 퍼포먼스가 일정하지 않다.
@@ -61,13 +61,13 @@ All run on a single machine
 ## Distributing Work
 
 단어를 세는 문제를 생각해보자.
-[](https://cloud.githubusercontent.com/assets/3411007/12370573/19a746a6-bc59-11e5-9ac6-7c4809eeeaed.png)
+![](https://cloud.githubusercontent.com/assets/3411007/12370573/19a746a6-bc59-11e5-9ac6-7c4809eeeaed.png)
 
 
 먼저 Hash Table를 사용하는 방법이 있다.
 각 단어를 모두 Hash Table에 넣는다.
 
-[](https://cloud.githubusercontent.com/assets/3411007/12370582/63bf24ac-bc59-11e5-894e-c9f1d7ef1894.png)
+![](https://cloud.githubusercontent.com/assets/3411007/12370582/63bf24ac-bc59-11e5-894e-c9f1d7ef1894.png)
 
 
 만약에 단어를 세려는 문서가 매우 크다면 어떻게 될까?
