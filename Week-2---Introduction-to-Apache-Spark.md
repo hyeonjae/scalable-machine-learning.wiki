@@ -101,5 +101,16 @@ All run on a single machine
 나눠진 문서를 세를 작업을 `Map`이라고 하고, 취합 하는 작업을 `Reduce`라고 한다.
 ![](https://cloud.githubusercontent.com/assets/3411007/12370679/4befc3e6-bc5d-11e5-90fa-9612bf56aa10.png)
 
-이것이 구글은 2004년에 논문으로 발표한 MapReduce다.
+이것이 구글은 2004년에 논문으로 발표한 MapReduce이다.
+
+결과를 소팅하는 것도 문제 없다.
+머신별로 기준을 정하고, 위의 결과를 바탕으로 다시 전송하면 된다.
+![](https://cloud.githubusercontent.com/assets/3411007/12370985/72e8cdde-bc68-11e5-8ec6-c322938184a5.png)
+
+
+이제 고민해야하는 것은
+작업을 어떻게 나눌지, 그리고 failure 처리는 어떻게 할지 이다.
+
+데이터를 나누면 반드시 네트워크 통신이 필요하다. 데이터를 한 머신에서 다른 머신으로 전송하는것은 매우 비싼 작업이다.
+failure는 생각보다 빈번하다. slow 노드는 더 문제다.
 
