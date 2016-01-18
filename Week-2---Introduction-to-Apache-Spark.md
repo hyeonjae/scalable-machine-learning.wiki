@@ -363,7 +363,7 @@ countryContackCounts = contactCounts.map(processSignCount).reduceByKey(lambda x,
 
 
 이것을 broadcast를 사용하면 훨씬 효율적이다.
-worker clousure인 processSignCount에서 전달받은 broadcast 객체 signPrefixes를 통해 전역 변수에 접근할 수 있다.
+worker closure인 processSignCount에서 전달받은 broadcast 객체 signPrefixes를 통해 전역 변수에 접근할 수 있다.
 ```python
 signPrefixes = sc.broadcast(loadCallSignTable())
 
@@ -374,3 +374,44 @@ def processSignCount(sign_count, signPrefixes):
 
 countryContackCounts = contactCounts.map(processSignCount).reduceByKey(lambda x, y: x + y)
 ```
+
+
+## Spark Accumulators
+Accumulator는 더하기만 할 수 있는 변수이다. 병렬적으로 갯수를 세거나 합을 구할 때 유용하다. 그리고 오직 Driver만 이 accumulator 값을 읽을 수 있다. 여기서 한가지 중요한 점은, 각 task에서 accumulator 변수에 접근하기 위해서 global 키워드를 이용해야 한다는 점이다.
+```python
+>>> accum = sc.accumulator(0)
+>>> rdd = sc.parallelize([1, 2, 3, 4])
+>>> def f(x):
+>>>   global accum
+>>>   accum += x
+
+>>> rdd.foreach(f)
+>>> accum.value
+Value: 10
+```
+
+Accumulators Example - Counting empty lines
+다음은 파일에서 빈 라인을 찾아 개수를 세는 프로그램이다.
+```python
+file = sc.textFile(inputFile)
+blankLines = sc.accumulator(0
+
+def extractCallSigns(line):
+  global blankLines
+  if (line = "")
+    blankLines += 1
+  return line.split(" ")
+
+callSigns = file.flatMap(extractCallSigns)
+print "Blank lines: %d" % blankLines.value
+```
+파일로 부터 rdd를 만들고, accumulator변수를 0으로 세팅한다.
+extractCallSigns를 task로 등록하고, task에선 accumulator 변수인 blankLines를 global로 선언한다.
+빈 라인이면 accumulator 변수에 1을 더한다.  
+그리고 각 라인을 공백으로 분리하여 그 결과를 리스트로 반환한다. 즉 단어들로 쪼개어 리스트로 반환한다. `flatMap()`으로 호출하였으므로 최종 결과는 문서의 모든 단어들의 리스트일 것이다. blankLines는 driver에서 `blankLines.value`로 그 값을 읽을 수 있다.
+  
+worker의 task에서는 accumulator의 값을 읽을 수 없다. 오직 쓰기만 가능하다. (write-only variables)  
+그리고 accumulator는 'action'과 'transformation'에서 사용할 수 있는데, action에서 사용할 경우 각 task가 accumulator를 한번씩 업데이트 했음을 보장해주지만, **transformation에선 보장해주지 않는다.**  
+  
+accumulator는 integer, double. long, float과 같은 타입을 지원하고, custom type도 가능하다.
+
