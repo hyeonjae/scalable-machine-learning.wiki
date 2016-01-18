@@ -162,13 +162,13 @@ Spark는 각 단계에 쓰기, 읽기 작업을 메모리에서 처리한다.
 # Lecture 2b: Spark Essentials
 
 ## Python Spark (pySpark)
-여기서는 python을 이용하여 Spark를 다룬다. Spark는 크게 Driver프로그램과 Worker프로그램으로 이루어져 있다. 
+여기서는 python을 이용하여 Spark를 다룬다. Spark는 크게 Driver프로그램과 Worker프로그램으로 이루어져 있다.  
 ![](https://cloud.githubusercontent.com/assets/3411007/12371182/70b197fc-bc6e-11e5-8fb7-0e7f87e620df.png)
 
 
 ## Resilient Distributed Datasets (RDDs)
 RDD는 immutable이다. 변경(change)할 수 없다. transformation 하거나, action을 수행할 순 있다.
-Spark에선 두 가지 연산이 있다. transformationr과 actino이다.
+Spark에선 두 가지 연산이 있다. transformation과 action이다.
 RDD는 메모리나 디스크에 저장한다.
 
 RDD로 작업하려면 다음과 같은 단계를 거친다.
