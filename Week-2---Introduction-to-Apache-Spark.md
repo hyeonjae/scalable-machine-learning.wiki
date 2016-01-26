@@ -313,7 +313,7 @@ RDD: [(1, 2), (3, 4), (3, 6)] -> [(1, 2), (3, 10)]
 RDD: [(1, 'a'), (2, 'c'), (1, 'b')] -> [(1, 'a'), (1, 'b'), (2, 'c')]
 
 >>> rdd3 = sc.parallelize([(1, 'a'), (2, 'c'), (1, 'b')])
->>> rdd3.sortByKey()
+>>> rdd3.groupByKey()
 RDD: [(1, 'a'), (2, 'c'), (1, 'b')] -> [(1, 'a', 'b), (2, 'c')]
 ```
 
@@ -414,4 +414,3 @@ worker의 task에서는 accumulator의 값을 읽을 수 없다. 오직 쓰기�
 그리고 accumulator는 'action'과 'transformation'에서 사용할 수 있는데, action에서 사용할 경우 각 task가 accumulator를 한번씩 업데이트 했음을 보장해주지만, **transformation에선 보장해주지 않는다.**  
   
 accumulator는 integer, double. long, float과 같은 타입을 지원하고, custom type도 가능하다.
-
