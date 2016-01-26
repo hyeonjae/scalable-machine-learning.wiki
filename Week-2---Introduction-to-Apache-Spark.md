@@ -45,7 +45,7 @@ All run on a single machine
  - 전용 하드웨어가 필요하다. (All premium hardware)
 그리고 여전히 'big' 하지 않다. 
 
-요즘엔 평범한 하드웨어(Cosumer-grade hardware, not "gold plated")로 구성한다. 
+요즘엔 평범한 하드웨어(Consumer-grade hardware, not "gold plated")로 구성한다. 
 데스크탑 정도의 서버 여러 대를 사용한다. 여러 대의 보통 컴퓨터를 추가하는 것이 훨씬 저렴하다.
 
 문제는 이들을 관리하는 소프트웨어가 복잡해진다는 것이다.
