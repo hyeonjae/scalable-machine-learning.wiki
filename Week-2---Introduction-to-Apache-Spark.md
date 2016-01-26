@@ -293,7 +293,7 @@ print lines.count(), comments.count()
 ## Spark Key-Value RDDs
 Spark에도 Key-Value를 지원한다.
 ```python
->>> rdd = sc.parallelize([1, 2), (3, 4)])
+>>> rdd = sc.parallelize([(1, 2), (3, 4)])
 RDD: [(1, 2), (3, 4)]
 ```
 
