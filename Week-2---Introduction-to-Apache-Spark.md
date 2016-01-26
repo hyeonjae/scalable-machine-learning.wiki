@@ -225,7 +225,7 @@ RDD: [1, 2, 3] -> [1, 6, 2, 7, 3, 8]
 
 ```python
 limes = sc.textFile("...", 4)
-comments = lines.filter(isCommnet)
+comments = lines.filter(isComment)
 ```
 
 ## Spark Actions
