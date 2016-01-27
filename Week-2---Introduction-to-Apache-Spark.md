@@ -278,7 +278,7 @@ print lines.count(), comments.count()
 ## Caching RDDs
 ```python
 lines = sc.textFile("...", 4)
-lins.cache() # dave, don't recompute!
+lines.cache() # dave, don't recompute!
 comments = lines.filter(isComment)
 print lines.count(), comments.count()
 ```
